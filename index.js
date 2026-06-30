@@ -6,7 +6,7 @@ const prompt = require('prompt-sync')();
 // Your code here
 // console.log(mockData)
 
-var userProfile = [{}];
+let userProfile = [{}];
 // First name
 while (true) {
     const input = prompt("What is your first name?");
@@ -105,24 +105,22 @@ while (true) {
 console.log(userProfile)
 
 
-var ageMatch;
-var locationMatch;
-var genderMatch;
-
 let matchCount = 0;
 for (let i = 0; i < mockData.length; i++) {
-    const potentialMatch = mockData[i];
-    const user = userProfile[0]
+    let potentialMatch = mockData[i];
+    let user = userProfile[0]
 
     const ageMatch = potentialMatch.age >= user.min_age_interest && potentialMatch.age <= user.max_age_interest;
     const genderMatch = user.gender_preference === "X" || potentialMatch.gender === user.gender_preference;
     const locationMatch = potentialMatch.location === user.location;
 
-    if (locationMatch && ageMatch && genderMatch) {
-        matchCount++;
-console.log("Potential match: " + potentialMatch.first_name + " " + potentialMatch.last_name+ ", " + "Age: " + potentialMatch.age + ", " + "Location: " + potentialMatch.location)
+    const theirAgeMatch = user.age >= potentialMatch.min_age_interest && user.age <= potentialMatch.max_age_interest;
+    const theirGenderMatch = potentialMatch.gender_preference === "X" || user.gender === potentialMatch.gender_preference;
 
-    }        
+    if (locationMatch && ageMatch && genderMatch && theirAgeMatch && theirGenderMatch) {
+    matchCount++;
+    console.log("Potential match: " + potentialMatch.first_name + " " + potentialMatch.last_name + ", " + "Age: " + potentialMatch.age + ", " + "Location: " + potentialMatch.location)
+} 
 }
 console.log("Number of matches: " + matchCount)
 
